@@ -1,0 +1,29 @@
+# 需求状态机文件（示例：已推进到"方案设计中"）
+requirement_id: "000"
+requirement_name: "用户批量导出订单"
+level: L3            # 全链路（新需求、多环节）
+current_state: DESIGNING
+created_at: "2026-07-15"
+
+transitions:
+  - { from: REQUIREMENT_RECEIVED, to: CLARIFYING,  at: "2026-07-15T10:00", reason: "接收需求，启动澄清", by: 协调者/澄清员 }
+  - { from: CLARIFYING,           to: CLARIFIED,    at: "2026-07-15T10:12", reason: "4 项澄清完成，spec 冻结", by: 用户确认 }
+  - { from: CLARIFIED,            to: DESIGNING,    at: "2026-07-15T10:13", reason: "派方案设计 Agent", by: 协调者/调度员 }
+
+checkpoints:
+  - stage: 澄清
+    summary: "需求澄清完成，共澄清 4 项"
+    key_info: "量级<1万同步/1-10万异步/>10万拒绝；仅本人订单；CSV；异步站内信"
+    concerns: "无"
+
+files:
+  spec: "spec.md"
+  plan: "plan.md"
+  data_model: "data-model.md"
+  tasks: "tasks.md"
+  stories_dir: "stories/"
+  eval_report: "eval-report.md"
+
+recovery:
+  last_stable_state: CLARIFIED
+  retry_count: 0

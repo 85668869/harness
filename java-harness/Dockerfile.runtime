@@ -1,0 +1,15 @@
+# 运行时专用镜像：不在服务器上编译。
+# 先在本地/构建机执行 `mvn -DskipTests package` 打出 jar，再把它作为 app.jar 放到本目录，
+# 服务器只做「拷 jar + 起 JRE」，构建几乎不吃内存/CPU，适合 1C1G 等小机器。
+#
+# 用法（见 deploy/DEPLOY-oracle.md「小内存机器」一节）：
+#   本地:  mvn -q -DskipTests package && cp target/java-harness-0.1.0-SNAPSHOT.jar app.jar
+#   上传:  scp app.jar Dockerfile.runtime ubuntu@<IP>:~/java-harness/
+#   服务器: docker build -f Dockerfile.runtime -t harness:local .
+#          docker run -d --name harness --env-file ~/harness.env -p 8080:8080 harness:local
+FROM eclipse-temurin:21-jdk
+WORKDIR /app
+COPY app.jar app.jar
+EXPOSE 8080
+# -Xmx512m 让它在 1C1G 上也稳；机器大可去掉，用容器默认堆。
+ENTRYPOINT ["java", "-Xmx512m", "-jar", "app.jar", "--server.port=8080"]

@@ -1,0 +1,19 @@
+id|001
+name|用户登录优化
+level|L2
+current|COMPLETED
+lastStablePoint|COMPLETED
+retryCount|0
+status|COMPLETED
+transition|CLARIFIED|DESIGNING|2026-07-15T10:00:00Z|派方案设计|orchestrator
+transition|DESIGNING|DESIGN_REVIEW_PASSED|2026-07-15T10:20:00Z|方案评审通过|user
+transition|DESIGN_REVIEW_PASSED|TASK_SPLITTING|2026-07-15T10:21:00Z|拆解任务|orchestrator
+transition|TASK_SPLITTING|STORY_READY|2026-07-15T10:25:00Z|story 生成|orchestrator
+transition|STORY_READY|CODING|2026-07-15T10:26:00Z|派编码 Agent|orchestrator
+transition|CODING|CODE_REVIEW_PASSED|2026-07-15T10:40:00Z|编码完成，mvn test 通过|coding-agent
+transition|CODE_REVIEW_PASSED|TESTING|2026-07-15T10:41:00Z|派测试 Agent|orchestrator
+transition|TESTING|TEST_PASSED|2026-07-15T10:50:00Z|测试通过|user
+transition|TEST_PASSED|EVALUATING|2026-07-15T10:51:00Z|派评测|orchestrator
+transition|EVALUATING|EVAL_PASSED|2026-07-15T10:55:00Z|评测达标 score=1.0|eval-gate
+transition|EVAL_PASSED|DEPLOYING|2026-07-15T11:00:00Z|上线确认|user
+transition|DEPLOYING|COMPLETED|2026-07-15T11:05:00Z|发布完成|orchestrator

@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产研能效系统 · 项目总览</title>
+<style>
+:root{
+  --ground:#f4f5f3;--surface:#ffffff;--raised:#fafbf9;--sunken:#eef0ec;
+  --ink:#14161a;--ink-soft:#3c4046;--muted:#6a6d74;--faint:#989ca3;
+  --line:#e7e9e4;--line2:#f0f1ee;--hair:#e9ebe6;
+  --accent:#0e7a54;--accent-ink:#0b5f42;--accent-soft:#e6f4ee;
+  --ok:#0e7a54;--run:#2563eb;--warn:#b45309;--crit:#c2382f;
+  --ok-soft:#e6f4ee;--run-soft:#e9effd;--warn-soft:#fbf0df;--crit-soft:#fbe9e7;
+  --radius:14px;--r-sm:10px;--r-xs:7px;
+  --shadow-sm:0 1px 2px rgba(20,22,26,.05);
+  --shadow:0 1px 2px rgba(20,22,26,.04),0 6px 16px -5px rgba(20,22,26,.09);
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0d0e11;--surface:#16181d;--raised:#1c1f25;--sunken:#101216;
+  --ink:#e8eaed;--ink-soft:#c3c7cd;--muted:#9aa0a8;--faint:#6b7078;
+  --line:#282b32;--line2:#20232a;--hair:#23262d;
+  --accent:#34d399;--accent-ink:#6ee7b7;--accent-soft:#0f2c22;
+  --ok:#34d399;--run:#60a5fa;--warn:#fbbf24;--crit:#f87171;
+  --ok-soft:#0f2c22;--run-soft:#13223b;--warn-soft:#2a2312;--crit-soft:#2c1614;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -6px rgba(0,0,0,.5);
+}}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ground);color:var(--ink);font:14.5px/1.65 var(--font-sans);-webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+  background:radial-gradient(115% 75% at 100% -5%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 55%),radial-gradient(var(--hair) 1px,transparent 1px);
+  background-size:100% 100%,24px 24px;}
+.mono{font-family:var(--font-mono);}
+a{color:var(--accent);text-underline-offset:2px;}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--sunken);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:var(--accent-ink);}
+
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:13px;height:60px;padding:0 22px;
+  border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(1.4) blur(12px);}
+.topbar .logo{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;
+  font-family:var(--font-mono);background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000 26%));
+  box-shadow:0 2px 10px -2px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.22);}
+.topbar h1{font-size:14.5px;margin:0;font-weight:650;letter-spacing:-.015em;}
+.topbar .sub{color:var(--faint);font-size:11px;font-family:var(--font-mono);margin-top:1px;}
+.topbar .spacer{flex:1;}
+.enter{text-decoration:none;font-size:12.5px;font-weight:600;color:#fff;background:var(--accent);padding:8px 15px;border-radius:999px;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 14px -6px color-mix(in srgb,var(--accent) 70%,transparent);transition:.14s;white-space:nowrap;}
+.enter:hover{background:var(--accent-ink);transform:translateY(-1px);}
+.navlink{text-decoration:none;font-size:12.5px;color:var(--muted);padding:7px 12px;border-radius:999px;transition:.14s;}
+.navlink:hover{color:var(--ink);background:var(--raised);}
+
+.wrap{max-width:1060px;margin:0 auto;padding:30px 22px 64px;}
+.h1{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;font-weight:680;}
+.lead{color:var(--muted);margin:0 0 20px;font-size:13.5px;max-width:74ch;line-height:1.7;}
+.lead b{color:var(--ink-soft);}
+h2{font-size:13px;margin:36px 0 14px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-mono);
+  display:flex;align-items:center;gap:10px;}
+h2::after{content:"";flex:1;height:1px;background:var(--line);}
+
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.b{font-size:11.5px;font-weight:500;padding:5px 12px 5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);
+  background:var(--surface);display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow-sm);}
+.b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;}
+.b.blue::before{background:var(--run);}.b.blue{color:var(--run);}
+
+.pipe{width:100%;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);}
+.pipe svg{color:var(--ink-soft);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 17px;box-shadow:var(--shadow-sm);transition:transform .14s,box-shadow .14s,border-color .14s;}
+.grid .card:hover,.two .card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));}
+.card h3{margin:0 0 4px;font-size:14px;font-weight:650;letter-spacing:-.005em;display:flex;align-items:baseline;gap:8px;}
+.card .en{color:var(--faint);font-size:10.5px;font-family:var(--font-mono);font-weight:500;letter-spacing:.02em;}
+.card p{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;}
+
+.tablewrap{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;box-shadow:var(--shadow-sm);}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line2);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono);background:var(--raised);}
+tbody tr:hover td{background:var(--raised);}
+.tag{font-size:11px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.t-done{color:var(--accent);background:var(--ok-soft);}
+.t-key{color:var(--warn);background:var(--warn-soft);}
+.t-res{color:var(--run);background:var(--run-soft);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+ul.tight{margin:8px 0 0;padding-left:18px;}ul.tight li{color:var(--muted);font-size:12.5px;margin:4px 0;line-height:1.6;}
+ul.tight li::marker{color:var(--faint);}
+.foot{color:var(--faint);font-size:12px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);line-height:1.7;}
+
+@media(max-width:680px){.two{grid-template-columns:1fr;}.topbar .sub{display:none;}.wrap{padding:22px 16px 48px;}}
+</style></head><body>
+
+<div class="topbar">
+  <div class="logo mono">研</div>
+  <div><h1>产研能效系统</h1><div class="sub">PROJECT OVERVIEW · 项目总览</div></div>
+  <div class="spacer"></div>
+  <a class="navlink" href="dashboard.html">看板</a>
+  <a class="enter" href="app.html">进入系统 →</a>
+</div>
+
+<div class="wrap">
+
+<div class="h1">项目总览</div>
+<p class="lead">以 PRD 为唯一需求来源，服务端自驱推进 <b>① 方案设计 → ② 编码 → ③ 测试 → ④ 效果评测</b> 的 Multi-Agent 研发流水线。基于 Harness 工程六支柱 + spec-driven 实践：文件驱动、状态持久化、人在环门禁、真实测试执行、可追溯可恢复。</p>
+<div class="badges">
+  <span class="b">Java harness 27 tests ✓</span>
+  <span class="b">真 LLM 端到端 ✓</span>
+  <span class="b">真测试执行 javac+java ✓</span>
+  <span class="b">服务端自驱 + HITL ✓</span>
+  <span class="b">评测集回归 ✓</span>
+  <span class="b blue">已容器化部署（Docker）</span>
+</div>
+
+<h2>全链路（含反馈闭环）</h2>
+<div class="pipe">
+<svg viewBox="0 0 1000 210" width="1000" role="img" aria-label="流水线全链路图">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="currentColor"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#d8663a"/></marker>
+  </defs>
+  <g font-size="12" text-anchor="middle" fill="currentColor">
+    <g><rect x="8"   y="40" width="96" height="42" rx="9" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="56"  y="65">PRD 输入</text></g>
+    <g><rect x="118" y="40" width="96" height="42" rx="9" fill="none" stroke="#12a56f"/><text x="166" y="60">澄清门禁</text><text x="166" y="74" font-size="10" fill="#12a56f">clarify</text></g>
+    <g><rect x="228" y="40" width="96" height="42" rx="9" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="276" y="60">冻结 Spec</text><text x="276" y="74" font-size="10" fill="currentColor" opacity=".6">唯一信息源</text></g>
+    <g><rect x="338" y="40" width="96" height="42" rx="9" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="386" y="65">① 方案设计</text></g>
+    <g><rect x="448" y="40" width="96" height="42" rx="9" fill="none" stroke="#12a56f"/><text x="496" y="60">评审门禁</text><text x="496" y="74" font-size="10" fill="#12a56f">人工</text></g>
+    <g><rect x="558" y="40" width="96" height="42" rx="9" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="606" y="65">② 编码</text></g>
+    <g><rect x="668" y="40" width="96" height="42" rx="9" fill="none" stroke="#12a56f"/><text x="716" y="60">③ 测试</text><text x="716" y="74" font-size="10" fill="#12a56f">javac+java</text></g>
+    <g><rect x="778" y="40" width="96" height="42" rx="9" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="826" y="65">④ 评测</text></g>
+    <g><rect x="888" y="40" width="96" height="42" rx="9" fill="none" stroke="#12a56f"/><text x="936" y="60">归档门禁</text><text x="936" y="74" font-size="10" fill="#12a56f">→完成</text></g>
+  </g>
+  <g stroke="currentColor" stroke-opacity=".5" stroke-width="1.4" marker-end="url(#ah)">
+    <line x1="104" y1="61" x2="116" y2="61"/><line x1="214" y1="61" x2="226" y2="61"/>
+    <line x1="324" y1="61" x2="336" y2="61"/><line x1="434" y1="61" x2="446" y2="61"/>
+    <line x1="544" y1="61" x2="556" y2="61"/><line x1="654" y1="61" x2="666" y2="61"/>
+    <line x1="764" y1="61" x2="776" y2="61"/><line x1="874" y1="61" x2="886" y2="61"/>
+  </g>
+  <path d="M826,82 L826,140 L606,140 L606,84" fill="none" stroke="#d8663a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#af)"/>
+  <text x="716" y="158" text-anchor="middle" font-size="11" fill="#d8663a">评测不达标 → 自动回退返工（重试上限 → 中止）</text>
+  <g font-size="11" fill="currentColor">
+    <rect x="8" y="184" width="12" height="12" rx="3" fill="none" stroke="#12a56f"/><text x="26" y="194" text-anchor="start">人工/测试门禁</text>
+    <rect x="140" y="184" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="158" y="194" text-anchor="start">Agent 环节</text>
+    <line x1="268" y1="190" x2="292" y2="190" stroke="#d8663a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="298" y="194" text-anchor="start" fill="#d8663a">反馈回退</text>
+  </g>
+</svg>
+</div>
+
+<h2>Harness 六支柱</h2>
+<div class="grid">
+  <div class="card"><h3>Identity <span class="en">身份/约束</span></h3><p>constitution 红线 + 各 Agent 能力说明书（身份/IO/能力/约束）。红线在门禁里硬校验。</p></div>
+  <div class="card"><h3>Orchestration <span class="en">编排</span></h3><p>Workflow 定义阶段、DriveService 后台自驱；人工门禁异步暂停/审批回调恢复；复杂度分级路由 L0–L4。</p></div>
+  <div class="card"><h3>Context <span class="en">上下文</span></h3><p>Spec/Story 文件驱动、代码库检索（脱敏）注入、CP 检查点摘要、渐进式加载。</p></div>
+  <div class="card"><h3>Gate <span class="en">门禁</span></h3><p>澄清 / 评审(人工) / 真测试执行 / 评测 / 归档；生成-评估分离（出分与判定分离）。</p></div>
+  <div class="card"><h3>Recovery <span class="en">恢复</span></h3><p>状态机 + state 原子持久化 + 断点续接（重启自动续跑）+ 故障三分级（重试/回退/中止）。</p></div>
+  <div class="card"><h3>Evolution <span class="en">进化</span></h3><p>评测集沉淀真实测试/评测结论做回归；反复出错可升级为红线（飞轮）。</p></div>
+</div>
+
+<h2>状态机（检查点 ↔ 进行中 两跳，全程持久化）</h2>
+<div class="pipe"><svg viewBox="0 0 1000 70" width="1000" role="img" aria-label="状态机流转">
+<g font-size="11" text-anchor="middle" fill="currentColor">
+  <g stroke="currentColor" stroke-opacity=".5" stroke-width="1.2" marker-end="url(#ah)">
+    <line x1="118" y1="30" x2="150" y2="30"/><line x1="270" y1="30" x2="302" y2="30"/><line x1="430" y1="30" x2="462" y2="30"/>
+    <line x1="566" y1="30" x2="598" y2="30"/><line x1="694" y1="30" x2="726" y2="30"/><line x1="822" y1="30" x2="854" y2="30"/>
+  </g>
+  <text x="60" y="33">RECEIVED</text><text x="210" y="33">CLARIFIED</text><text x="366" y="33">DESIGN_PASSED</text>
+  <text x="514" y="33">STORY_READY</text><text x="646" y="33">CODE_PASSED</text><text x="778" y="33">TEST_PASSED</text>
+  <text x="900" y="33">EVAL_PASSED</text>
+  <text x="500" y="58" fill="currentColor" opacity=".65">…每步先 →进行中(可断点)，过门禁后 →检查点；失败按三分级回退…</text>
+</g></svg></div>
+
+<h2>模块与验证状态</h2>
+<div class="tablewrap"><table>
+<tr><th>模块</th><th>作用</th><th>验证</th><th>状态</th></tr>
+<tr><td><code>java-harness</code> 编排引擎</td><td>状态机/门禁/回退/断点续接</td><td>mvn test 27/27</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>服务端自驱 <code>DriveService</code></td><td>后台自驱 + 人工门禁异步暂停/恢复</td><td>curl 端到端</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>真测试执行 <code>runCode</code></td><td>LLM 产码 + javac 编译 + java 运行 + 红绿修复</td><td>回文/子段和真绿</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>状态持久化 <code>StateStore</code></td><td>原子落盘 + 重启续跑</td><td>重启后需求仍在</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>LLM-judge 评测 / 评测集</td><td>相对需求判达标 + 归档结论累计回归</td><td>通过率看板</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>LLM 适配 <code>LlmClient</code></td><td>Anthropic + OpenAI 兼容(DeepSeek/GLM…) 一键切换</td><td>前端可配 key</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>Web 应用 <code>app.html</code></td><td>需求看板 + 审核 + 评测集（服务端状态驱动）</td><td>浏览器实测</td><td><span class="tag t-done">已实测</span></td></tr>
+<tr><td>真实工程脚手架沙箱</td><td>让大型/多文件/需框架 PRD 也能真跑通</td><td>Maven 多模块</td><td><span class="tag t-res">规划中</span></td></tr>
+<tr><td>安全隔离沙箱</td><td>公网/多租户执行 LLM 代码的隔离</td><td>独立容器/资源限</td><td><span class="tag t-res">规划中</span></td></tr>
+<tr><td>向量 RAG 跨仓库召回</td><td>依赖召回 / 嵌入模型</td><td>接口/schema 待建</td><td><span class="tag t-res">待资源</span></td></tr>
+</table></div>
+
+<h2>产品化进展 · 下一步</h2>
+<div class="two">
+  <div class="card"><h3>已完成（P1–P3）</h3><ul class="tight">
+    <li><b>P1 状态持久化地基</b> — REST 跑在真状态机上，需求可列出/断点续接</li>
+    <li><b>P2 服务端自驱 + 人在环</b> — 后台自驱、门禁异步暂停/审批恢复、反馈闭环</li>
+    <li><b>P3 真测试执行 + 评测集</b> — javac 编译 + java 运行、真绿/真红，回归沉淀</li>
+    <li>UI/UE 产品化：工程控制台风格、深浅色、toast/骨架屏/时间线</li>
+  </ul></div>
+  <div class="card"><h3>下一步</h3><ul class="tight">
+    <li>真实工程脚手架沙箱（大 PRD 也能真跑通）</li>
+    <li>安全隔离沙箱（公网化前置：独立容器 / 非 root / 资源网络限制）</li>
+    <li>P4：多用户 / 鉴权 / token 成本可观测</li>
+    <li>评测集扩充：种子 / Badcase / 对抗集，做质量回归</li>
+  </ul></div>
+</div>
+
+<div class="foot">技术栈：Java 21 + Spring Boot（编排引擎）· 模型无关（Anthropic / DeepSeek / GLM / OpenAI 兼容）· Docker 容器化（JDK 运行镜像，含真实测试执行）。<br>
+详见 <code>README.md</code> 与 <code>docs/00–12</code>；实时系统 <a href="app.html">app.html</a>，需求看板样式 <a href="dashboard.html">dashboard.html</a>。定位：服务端自驱 + 每阶段人在环门禁。</div>
+
+</div></body></html>

@@ -1,0 +1,10 @@
+id|004
+name|消息推送重构
+level|L3
+current|DESIGNING
+lastStablePoint|CLARIFIED
+retryCount|0
+status|AWAITING_HUMAN
+transition|REQUIREMENT_RECEIVED|CLARIFYING|2026-07-16T09:30:00Z|接收需求|orchestrator
+transition|CLARIFYING|CLARIFIED|2026-07-16T09:45:00Z|澄清完成|user
+transition|CLARIFIED|DESIGNING|2026-07-16T09:46:00Z|派方案设计|orchestrator

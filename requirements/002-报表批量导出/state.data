@@ -1,0 +1,14 @@
+id|002
+name|报表批量导出
+level|L3
+current|CODING
+lastStablePoint|STORY_READY
+retryCount|1
+status|IN_PROGRESS
+transition|STORY_READY|CODING|2026-07-16T08:00:00Z|派编码 Agent|orchestrator
+transition|CODING|CODE_REVIEW_PASSED|2026-07-16T08:15:00Z|编码完成|coding-agent
+transition|CODE_REVIEW_PASSED|TESTING|2026-07-16T08:16:00Z|派测试|orchestrator
+transition|TESTING|TEST_PASSED|2026-07-16T08:25:00Z|测试通过|user
+transition|TEST_PASSED|EVALUATING|2026-07-16T08:26:00Z|派评测|orchestrator
+transition|EVALUATING|STORY_READY|2026-07-16T08:30:00Z|rework#1（评测未达标 score=0.6，回退重做）|eval-gate
+transition|STORY_READY|CODING|2026-07-16T08:31:00Z|返工重新编码|orchestrator

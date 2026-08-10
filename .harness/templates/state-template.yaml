@@ -1,0 +1,31 @@
+# 需求状态机文件（Recovery 支柱）— 每个需求一份，随流程更新
+requirement_id: "{{###}}"
+requirement_name: "{{需求名}}"
+level: null            # L0-L4 复杂度分级，由 route 判定
+current_state: REQUIREMENT_RECEIVED
+created_at: "{{日期}}"
+
+# 状态枚举（严格有序）：
+# REQUIREMENT_RECEIVED → CLARIFYING → CLARIFIED
+# → DESIGNING → DESIGN_REVIEW_PASSED
+# → TASK_SPLITTING → STORY_READY
+# → CODING → CODE_REVIEW_PASSED
+# → TESTING → TEST_PASSED / TEST_SKIPPED
+# → EVALUATING → EVAL_PASSED
+# → DEPLOYING → COMPLETED
+
+transitions: []        # 每次流转追加：{ from, to, at, reason, by }
+
+checkpoints: []        # CP 检查点摘要：{ stage, summary, key_info, concerns }
+
+files:                 # 核心产物路径
+  spec: "spec.md"
+  plan: "plan.md"
+  data_model: "data-model.md"
+  tasks: "tasks.md"
+  stories_dir: "stories/"
+  eval_report: "eval-report.md"
+
+recovery:              # 故障恢复
+  last_stable_state: REQUIREMENT_RECEIVED
+  retry_count: 0

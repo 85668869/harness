@@ -1,0 +1,10 @@
+id|000
+name|用户批量导出订单
+level|L3
+current|DESIGNING
+lastStablePoint|CLARIFIED
+retryCount|0
+status|IN_PROGRESS
+transition|REQUIREMENT_RECEIVED|CLARIFYING|2026-07-16T09:00:00Z|接收需求，启动澄清|orchestrator
+transition|CLARIFYING|CLARIFIED|2026-07-16T09:12:00Z|4 项澄清完成，spec 冻结|user
+transition|CLARIFIED|DESIGNING|2026-07-16T09:13:00Z|派方案设计 Agent|orchestrator

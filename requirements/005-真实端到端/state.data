@@ -1,0 +1,18 @@
+id|005
+name|金额格式化工具·真实端到端
+level|L3
+current|COMPLETED
+lastStablePoint|COMPLETED
+retryCount|0
+transition|CLARIFIED|DESIGNING|2026-07-29T01:47:25.153990Z|start design-agent|orchestrator
+transition|DESIGNING|DESIGN_REVIEW_PASSED|2026-07-29T01:47:37.171193Z|方案已生成: plan.md|design-agent
+transition|DESIGN_REVIEW_PASSED|TASK_SPLITTING|2026-07-29T01:47:37.173100Z|start split-agent|orchestrator
+transition|TASK_SPLITTING|STORY_READY|2026-07-29T01:47:37.173286Z|split-agent 通过（pass-through）|split-agent
+transition|STORY_READY|CODING|2026-07-29T01:47:37.173454Z|start coding-agent|orchestrator
+transition|CODING|CODE_REVIEW_PASSED|2026-07-29T01:47:38.600516Z|编码完成，测试通过（第 1 次尝试，写 1 文件）|coding-agent
+transition|CODE_REVIEW_PASSED|TESTING|2026-07-29T01:47:38.600868Z|start test-agent|orchestrator
+transition|TESTING|TEST_PASSED|2026-07-29T01:47:38.601035Z|test-agent 通过（pass-through）|test-agent
+transition|TEST_PASSED|EVALUATING|2026-07-29T01:47:38.601226Z|start eval-agent|orchestrator
+transition|EVALUATING|EVAL_PASSED|2026-07-29T01:47:39.505431Z|评测完成: 达标 score=1.0|eval-agent
+transition|EVAL_PASSED|DEPLOYING|2026-07-29T01:47:39.506193Z|start deploy-agent|orchestrator
+transition|DEPLOYING|COMPLETED|2026-07-29T01:47:39.506574Z|deploy-agent 通过（pass-through）|deploy-agent

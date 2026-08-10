@@ -1,0 +1,12 @@
+id|003
+name|风控规则引擎
+level|L4
+current|STORY_READY
+lastStablePoint|STORY_READY
+retryCount|3
+status|ABORTED
+transition|STORY_READY|CODING|2026-07-16T07:00:00Z|派编码|orchestrator
+transition|EVALUATING|STORY_READY|2026-07-16T07:20:00Z|rework#1（评测未达标）|eval-gate
+transition|EVALUATING|STORY_READY|2026-07-16T07:40:00Z|rework#2（评测未达标）|eval-gate
+transition|EVALUATING|STORY_READY|2026-07-16T08:00:00Z|rework#3（评测未达标）|eval-gate
+transition|EVALUATING|STORY_READY|2026-07-16T08:20:00Z|ABORTED：达返工上限，需人介入|orchestrator

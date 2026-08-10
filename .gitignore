@@ -1,0 +1,28 @@
+# 构建产物
+target/
+build/
+out/
+dist/
+*.class
+*.jar
+!**/gradle-wrapper.jar
+app.jar
+
+# 运行/数据（不入库）
+data/
+*.log
+*.tmp
+
+# 依赖
+node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 密钥（保险起见，实 env 永不入库；仅保留 *.example）
+*.env
+!*.env.example
+harness.env
